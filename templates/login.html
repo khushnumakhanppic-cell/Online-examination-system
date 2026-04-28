@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <h1>Login</h1>
+        <p>Login to your existing account</p>
+
+        {% for message in messages %}
+            <div class="error-msg">{{ message }}</div>
+        {% endfor %}
+
+        <form method="POST" action="">
+            {% csrf_token %}
+
+            <input type="text" name="username" placeholder="Enter username" required>
+
+            <input type="password" name="password" placeholder="Enter password" required>
+
+            <button type="submit" class="submit-btn auth-btn">
+                Login
+            </button>
+        </form>
+
+
+        <div class="auth-bottom">
+            <p>Don't have an account?</p>
+
+            <a href="{% url 'signup' %}">
+                <button class="outline-btn auth-btn">
+                    Create New Account
+                </button>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

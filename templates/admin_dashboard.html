@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <h1>Admin Dashboard</h1>
+
+    <!-- STATS -->
+    <div class="admin-stats">
+        <div class="stat-card">Total Exams <br><b>{{ total_exams }}</b></div>
+        <div class="stat-card">Students <br><b>{{ total_students }}</b></div>
+        <div class="stat-card">Results <br><b>{{ total_results }}</b></div>
+        <div class="stat-card">Activity Logs <br><b>{{ total_logs }}</b></div>
+    </div>
+
+    <a href="{% url 'admin_exam_add' %}">
+        <button class="submit-btn">+ Add New Exam</button>
+    </a>
+
+    <h2>Exams</h2>
+
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Action</th>
+        </tr>
+
+        {% for exam in exams %}
+        <tr>
+            <td>{{ exam.title }}</td>
+
+            <td>
+                <a href="{% url 'admin_exam_edit' exam.id %}">Edit</a> |
+                <a href="{% url 'admin_exam_delete' exam.id %}">Delete</a> |
+                <a href="{% url 'admin_question_add' exam.id %}">Add Question</a> |
+                <a href="{% url 'admin_ai_question' exam.id %}">AI Generate</a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+    <!-- STUDENTS -->
+    <h2>Students</h2>
+
+<table>
+    <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Date Joined</th>
+        <th>Action</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>
+            <a href="{% url 'admin_student_detail' student.id %}">
+                {{ student.username }}
+            </a>
+        </td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.date_joined }}</td>
+        <td>
+            <form method="POST"
+                  action="{% url 'admin_student_delete' student.id %}"
+                  onsubmit="return confirm('Are you sure you want to delete this student?');">
+                {% csrf_token %}
+                <button class="delete-btn" type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No students found.</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+{% endblock %}

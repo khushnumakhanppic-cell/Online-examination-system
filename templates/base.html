@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body id="mainBody">
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <div class="nav-left">
+        <span class="menu-btn" onclick="toggleSidebar()">☰</span>
+        <h2>Exam System</h2>
+    </div>
+
+    <div class="nav-right">
+
+        <div class="notification" onclick="toggleNotification(event)">
+    🔔
+    <span id="notifCount">{{ unread_notifications_count }}</span>
+</div>
+
+        <button onclick="toggleTheme()" class="theme-btn" type="button">🌙</button>
+
+                <div class="profile">
+            <button class="profile-btn" onclick="toggleDropdown(event)" type="button">
+                <div class="avatar-letter">
+                    {{ request.user.username|first|upper }}
+                </div>
+            </button>
+
+            <div id="dropdown" class="dropdown">
+                <a href="{% url 'logout' %}" onclick="event.stopPropagation();">
+                    Logout
+                </a>
+            </div>
+</div>
+
+    </div>
+
+</div>
+
+<!-- SIDEBAR -->
+<div id="sidebar" class="sidebar">
+
+    <!-- BACK BUTTON -->
+    <span class="sidebar-back" onclick="goBack()">← Back</span>
+
+    {% if request.user.is_staff or request.user.is_superuser %}
+        <a href="{% url 'admin_dashboard' %}" class="nav-link">Admin Dashboard</a>
+        <a href="{% url 'admin_exam_add' %}" class="nav-link">Add Exam</a>
+    {% else %}
+        <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+        <a href="{% url 'result' %}" class="nav-link">My Results</a>
+    {% endif %}
+
+</div>
+
+<!-- MAIN -->
+<div class="main-content">
+    {% block content %}{% endblock %}
+</div>
+
+<script src="{% static 'js/ui.js' %}"></script>
+
+</body>
+</html>

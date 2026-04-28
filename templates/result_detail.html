@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="exam-room-container">
+
+    <div class="page-header">
+        <span class="back-btn" onclick="window.location.href='{% url 'dashboard' %}'">←</span>
+        <h1>Exam Result</h1>
+    </div>
+
+    <div class="question-box" style="text-align:center;">
+
+        <h2>{{ result.exam.title }}</h2>
+
+        <p><strong>Your Score:</strong> {{ result.score }}</p>
+        <p><strong>Total Questions:</strong> {{ result.total_questions }}</p>
+
+        <p><strong>Percentage:</strong>
+            {% widthratio result.score result.total_questions 100 %}%
+        </p>
+
+        <br>
+
+        <a href="{% url 'dashboard' %}">
+            <button class="submit-btn">Go to Dashboard</button>
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

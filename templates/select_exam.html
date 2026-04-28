@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Exam</title>
+</head>
+<body>
+
+<h1>Select Your Exam</h1>
+
+{% for exam in exams %}
+    <div style="border:1px solid black; padding:15px; margin:10px;">
+        <h3>{{ exam.title }}</h3>
+        <p><strong>Subject:</strong> {{ exam.subject }}</p>
+        <p><strong>Language:</strong> {{ exam.exam_language }}</p>
+        <p><strong>Duration:</strong> {{ exam.duration_minutes }} minutes</p>
+
+        <a href="{% url 'start_exam' exam.id %}">
+            <button>Start This Exam</button>
+        </a>
+    </div>
+{% empty %}
+    <p>No exams available.</p>
+{% endfor %}
+
+</body>
+</html>

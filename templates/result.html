@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="exam-room-container">
+
+    <div class="page-header">
+        <span class="back-btn" onclick="goBack()">←</span>
+        <h1>My Results</h1>
+    </div>
+
+    {% for result in results %}
+        <div class="question-box">
+            <h3>{{ result.exam.title }}</h3>
+            <p><strong>Score:</strong> {{ result.score }}</p>
+            <p><strong>Total Questions:</strong> {{ result.total_questions }}</p>
+            <p><strong>Submitted At:</strong> {{ result.submitted_at }}</p>
+        </div>
+    {% empty %}
+        <p>No results found.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

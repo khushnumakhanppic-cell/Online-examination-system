@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <div class="page-header">
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">←</a>
+        <h1>Edit Exam</h1>
+    </div>
+
+    <form method="POST" class="admin-form">
+        {% csrf_token %}
+        <label>Title</label>
+            <input type="text" name="title" value="{{ exam.title }}" required>
+
+        <label>Subject</label>
+            <input type="text" name="subject" value="{{ exam.subject }}" required>
+
+        <label>Language</label>
+            <input type="text" name="exam_language" value="{{ exam.exam_language }}" required>
+        <label>Duration Minutes</label>
+        <input type="number" id="duration_minutes" name="duration_minutes" value="{{ exam.duration_minutes }}" required>
+
+        <label>Start Date</label>
+        <input type="date" id="start_date" name="start_date" value="{{ exam.start_time|date:'Y-m-d' }}" required>
+
+        <label>Start Time</label>
+        <input type="time" id="start_time" name="start_time" value="{{ exam.start_time|time:'H:i' }}" required>
+
+        <label>End Date</label>
+        <input type="date" id="end_date" name="end_date" value="{{ exam.end_time|date:'Y-m-d' }}" required>
+
+        <label>End Time</label>
+        <input type="time" id="end_time" name="end_time" value="{{ exam.end_time|time:'H:i' }}" required>
+
+        <label class="toggle-label">
+            <input type="checkbox" name="is_active" {% if exam.is_active %}checked{% endif %}>
+            Active Exam
+        </label>
+        <label>Total Marks</label>
+            <input type="number" name="total_marks" value="{{ exam.total_marks }}" required>
+        <div class="countdown-preview">
+            <strong>Status:</strong> <span id="examStatus">Checking...</span>
+        </div>
+
+        <button type="submit" class="submit-btn">Update Exam</button>
+
+    </form>
+
+</div>
+<script>
+function autoCalculateEndTime() {
+    const duration = parseInt(document.getElementById("duration_minutes").value);
+    const startDate = document.getElementById("start_date").value;
+    const startTime = document.getElementById("start_time").value;
+
+    if (!duration || !startDate || !startTime) return;
+
+    const start = new Date(startDate + "T" + startTime);
+    const end = new Date(start.getTime() + duration * 60000);
+
+    document.getElementById("end_date").value = end.toISOString().slice(0, 10);
+    document.getElementById("end_time").value = end.toTimeString().slice(0, 5);
+
+    updateCountdownPreview();
+}
+
+function updateCountdownPreview() {
+    const startDate = document.getElementById("start_date").value;
+    const startTime = document.getElementById("start_time").value;
+    const endDate = document.getElementById("end_date").value;
+    const endTime = document.getElementById("end_time").value;
+
+    const status = document.getElementById("examStatus");
+
+    if (!startDate || !startTime || !endDate || !endTime) {
+        status.innerText = "Please fill exam time.";
+        return;
+    }
+
+    const now = new Date();
+    const start = new Date(startDate + "T" + startTime);
+    const end = new Date(endDate + "T" + endTime);
+
+    if (end <= start) {
+        status.innerText = "Invalid: End time must be after start time.";
+        status.style.color = "red";
+        return;
+    }
+
+    if (now < start) {
+        const diff = start - now;
+        const minutes = Math.floor(diff / 60000);
+        status.innerText = "Exam will start in " + minutes + " minutes.";
+        status.style.color = "#15803d";
+    } else if (now >= start && now <= end) {
+        const diff = end - now;
+        const minutes = Math.floor(diff / 60000);
+        status.innerText = "Exam is live. Ends in " + minutes + " minutes.";
+        status.style.color = "#16a34a";
+    } else {
+        status.innerText = "Exam expired.";
+        status.style.color = "red";
+    }
+}
+
+document.getElementById("duration_minutes").addEventListener("input", autoCalculateEndTime);
+document.getElementById("start_date").addEventListener("change", autoCalculateEndTime);
+document.getElementById("start_time").addEventListener("change", autoCalculateEndTime);
+document.getElementById("end_date").addEventListener("change", updateCountdownPreview);
+document.getElementById("end_time").addEventListener("change", updateCountdownPreview);
+
+updateCountdownPreview();
+</script>
+{% endblock %}

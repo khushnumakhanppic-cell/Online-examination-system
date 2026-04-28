@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <h1>AI Question Generator</h1>
+    <h2>{{ exam.title }}</h2>
+
+    <form method="POST" class="admin-form">
+        {% csrf_token %}
+
+        <label>Topic</label>
+        <input type="text" name="topic" required>
+
+        <label>Difficulty</label>
+        <select name="difficulty">
+            <option>easy</option>
+            <option>medium</option>
+            <option>hard</option>
+        </select>
+
+        <label>No. of Questions</label>
+        <input type="number" name="num_questions" value="5">
+
+        <button class="submit-btn">Generate Questions</button>
+    </form>
+
+</div>
+
+{% endblock %}

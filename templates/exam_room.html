@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ exam.title }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="box">
+
+    <h1>{{ exam.title }}</h1>
+    <p><strong>Subject:</strong> {{ exam.subject }}</p>
+    <p><strong>Duration:</strong> {{ exam.duration_minutes }} minutes</p>
+
+    <!-- FULLSCREEN GATE -->
+    <div id="fullscreenGate" class="fullscreen-gate">
+        <h2>Exam Security Mode Required</h2>
+        <p>Exam continue karne ke liye fullscreen mode required hai.</p>
+
+        <button type="button" class="submit-btn" onclick="enterExamFullscreen()">
+            Enter Fullscreen & Start Exam
+        </button>
+    </div>
+
+    <!-- ACTUAL EXAM CONTENT -->
+    <div id="examContent" style="display:none;">
+
+        <p>Time Left: <span id="timer"></span></p>
+
+        <video id="examVideo" autoplay muted playsinline style="display:none;"></video>
+        <canvas id="snapshotCanvas" style="display:none;"></canvas>
+
+        <form id="examForm" method="POST" action="{% url 'submit_exam' exam.id %}">
+            {% csrf_token %}
+
+            {% for question in questions %}
+                <div class="question-box">
+                    <h3>Q{{ forloop.counter }}. {{ question.question_text }}</h3>
+
+                    {% for option in question.options.all %}
+                        <label>
+                            <input type="radio"
+                                   name="question_{{ question.id }}"
+                                   value="{{ option.id }}">
+                            {{ option.option_text }}
+                        </label>
+                        <br>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button class="submit-btn" type="submit">Submit Exam</button>
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    var examDuration = "{{ exam.duration_minutes }}";
+    var examId = "{{ exam.id }}";
+    var tabSwitchCount = 0;
+    var maxTabSwitchAllowed = 2;
+
+    if (sessionStorage.getItem("verified_exam_" + examId) !== "yes") {
+        alert("Please complete webcam, face verification and microphone first.");
+        window.location.href = "{% url 'start_exam' exam.id %}";
+    }
+</script>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

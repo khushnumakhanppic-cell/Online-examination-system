@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Detail</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="admin-container">
+
+    <h1>Student Detail</h1>
+
+    <div class="student-profile-card">
+        <h2>{{ student.username }}</h2>
+        <p><strong>Email:</strong> {{ student.email }}</p>
+        <p><strong>Date Joined:</strong> {{ student.date_joined }}</p>
+    </div>
+
+    <h2>Results</h2>
+
+    <table>
+        <tr>
+            <th>Exam</th>
+            <th>Score</th>
+            <th>Total Questions</th>
+            <th>Submitted</th>
+        </tr>
+
+        {% for result in results %}
+        <tr>
+            <td>{{ result.exam.title }}</td>
+            <td>{{ result.score }}</td>
+            <td>{{ result.total_questions }}</td>
+            <td>{{ result.submitted_at }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No results found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Cheating Logs / Activity</h2>
+
+    <table>
+        <tr>
+            <th>Exam</th>
+            <th>Activity</th>
+            <th>Description</th>
+            <th>Time</th>
+        </tr>
+
+        {% for log in logs %}
+        <tr>
+            <td>{{ log.exam.title }}</td>
+            <td>{{ log.event_type }}</td>
+            <td>{{ log.description }}</td>
+            <td>{{ log.timestamp }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No cheating activity found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <h2>Live Monitoring Panel</h2>
+
+<div id="liveAlertBox" class="live-alert-box">
+    Waiting for this student's live activity...
+</div>
+
+<div class="monitor-grid">
+    <div class="monitor-card">
+        <h3>Live Activity Alerts</h3>
+        <div id="liveLogs"></div>
+    </div>
+
+    <div class="monitor-card">
+        <h3>Webcam Live Snapshots</h3>
+        <div id="liveSnapshots" class="snapshot-grid"></div>
+    </div>
+</div>
+
+<script>
+    const studentId = "{{ student.id }}";
+
+    function loadStudentLiveData() {
+        fetch(`/proctoring/live-student-data/${studentId}/`)
+        .then(response => response.json())
+        .then(data => {
+            let logsHtml = "";
+
+            data.logs.forEach(log => {
+                logsHtml += `
+                    <div class="alert-item">
+                        <b>${log.exam}</b> - ${log.event}<br>
+                        <small>${log.description}</small><br>
+                        <small>${log.time}</small>
+                    </div>
+                `;
+            });
+
+            document.getElementById("liveLogs").innerHTML =
+                logsHtml || "<p>No live alerts.</p>";
+
+            if (data.logs.length > 0) {
+                let latest = data.logs[0];
+                document.getElementById("liveAlertBox").innerHTML =
+                    `🚨 Latest Alert: ${latest.event} - ${latest.time}`;
+            }
+
+            let snapsHtml = "";
+
+            data.snapshots.forEach(snap => {
+                snapsHtml += `
+                    <div class="snapshot-card">
+                        <img src="${snap.image}">
+                        <p>${snap.exam}</p>
+                        <small>${snap.time}</small>
+                    </div>
+                `;
+            });
+
+            document.getElementById("liveSnapshots").innerHTML =
+                snapsHtml || "<p>No snapshots yet.</p>";
+        });
+    }
+
+    setInterval(loadStudentLiveData, 3000);
+    loadStudentLiveData();
+</script>
+
+    <br>
+
+    <a href="{% url 'admin_dashboard' %}">
+        <button class="submit-btn">Back to Admin Dashboard</button>
+    </a>
+
+</div>
+
+</body>
+</html>

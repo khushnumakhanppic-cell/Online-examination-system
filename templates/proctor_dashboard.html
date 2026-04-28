@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Proctor Dashboard</title>
+</head>
+<body>
+
+<h1>Proctor Dashboard</h1>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Student</th>
+        <th>Exam</th>
+        <th>Event Type</th>
+        <th>Description</th>
+        <th>Time</th>
+    </tr>
+
+    {% for log in logs %}
+    <tr>
+        <td>{{ log.student.username }}</td>
+        <td>{{ log.exam.title }}</td>
+        <td>{{ log.event_type }}</td>
+        <td>{{ log.description }}</td>
+        <td>{{ log.timestamp }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No cheating logs found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

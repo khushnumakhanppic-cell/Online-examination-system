@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <h1>Welcome, {{ request.user.username|capfirst}}</h1>
+    <h2>Available Exams</h2>
+
+    <div class="exam-grid">
+
+        {% for exam in exams %}
+            <div class="exam-card">
+                <h3>{{ exam.title }}</h3>
+
+                <p><strong>Subject:</strong> {{ exam.subject }}</p>
+                <p><strong>Language:</strong> {{ exam.exam_language }}</p>
+                <p><strong>Duration:</strong> {{ exam.duration_minutes }} minutes</p>
+                <p><strong>Total Marks:</strong> {{ exam.total_marks }}</p>
+
+                <a href="{% url 'start_exam' exam.id %}">
+                    <button class="start-btn">Start Exam</button>
+                </a>
+            </div>
+        {% empty %}
+            <div class="exam-card">
+                <h3>No Exams Available</h3>
+            </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

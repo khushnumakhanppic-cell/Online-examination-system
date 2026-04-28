@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Exam System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<a href="{% url 'login' %}" class="simple-navbar">
+    <h2>Online Examination System</h2>
+</a>
+
+<!-- CONTENT -->
+<div class="home-simple">
+
+    <h1>Online Examination System</h1>
+    <h2>with AI Proctoring</h2>
+
+    <p>
+        Secure online exams with webcam verification, microphone monitoring,
+        face detection, audio analysis and cheating activity logs.
+    </p>
+
+</div>
+
+</body>
+</html>

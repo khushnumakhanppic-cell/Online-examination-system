@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="notification-container">
+
+    <!-- HEADER WITH BACK BUTTON -->
+    <div class="page-header">
+        <span class="back-btn" onclick="goBack()">←</span>
+        <h1>Notifications</h1>
+    </div>
+
+    <!-- NOTIFICATION LIST -->
+    {% for note in notifications %}
+    <div class="notification-card {% if not note.is_read %}unread{% endif %}">
+
+        {% if note.exam %}
+            <a href="{% url 'start_exam' note.exam.id %}">
+                <p>{{ note.message }}</p>
+            </a>
+        {% else %}
+            <p>{{ note.message }}</p>
+        {% endif %}
+
+        <small>{{ note.created_at }}</small>
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}
